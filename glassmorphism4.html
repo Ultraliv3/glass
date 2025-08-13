@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interfaz — Glass</title>
+  <meta name="description" content="Página en un solo archivo con efecto glassmorphism, tema claro por defecto, y diseño formal." />
+  <meta name="color-scheme" content="light" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    :root{
+      --header-h: 64px;
+      --bg: #ffffff;
+      --text: #0b1220;
+      --muted: #4b5563;
+      --accent: #0a84ff;
+      --glass-bg: rgba(255,255,255,0.08);
+      --glass-stroke: rgba(10, 18, 32, 0.12);
+      --glass-highlight: rgba(255,255,255,0.65);
+      --glass-shadow: rgba(3,7,18,0.08);
+      --blur-lg: 16px;
+      --max-w: 1120px;
+      --space-1: 8px; --space-2: 12px; --space-3: 16px;
+      --space-4: 20px; --space-5: 24px; --space-6: 32px;
+      --space-7: 40px; --space-8: 56px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-weight:500;
+      font-size:16px;
+      line-height:1.55;
+      color: var(--text);
+      background: var(--bg) url('https://static.vecteezy.com/system/resources/previews/011/315/812/non_2x/abstract-modern-soft-white-and-gray-wave-on-clean-background-and-texture-vector.jpg') center/cover fixed no-repeat;
+    }
+    html{color-scheme: light}
+
+    .glass{
+      position:relative; border-radius:0;
+      background: var(--glass-bg);
+      border:1px solid var(--glass-stroke);
+      box-shadow: 0 12px 28px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+      -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(125%);
+      backdrop-filter: blur(var(--blur-lg)) saturate(125%);
+    }
+
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+    }
+    .bar{
+      width:100%;
+      min-height: var(--header-h);
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display:flex; align-items:center; justify-content:space-between; gap: var(--space-3);
+      border-bottom: 1px solid var(--glass-stroke);
+    }
+    .bar.glass{border-radius: 0; background: var(--glass-bg);}
+    .brand{font-weight: 800; letter-spacing:.2px; color: var(--text)}
+    nav{display:flex; gap: var(--space-3); flex-wrap:wrap}
+    nav a{color:#374151; text-decoration:none; padding:6px 10px; border-radius:4px; transition: background 0.3s, color 0.3s;}
+    nav a:hover{color:var(--text); background: rgba(255,255,255,0.15)}
+
+    main{max-width: var(--max-w);margin: 0 auto;padding: calc(var(--header-h) + var(--space-6)) var(--space-4) var(--space-8)}
+
+    .panel{padding: var(--space-6)}
+
+    .metric, .card, .btn{
+      background: var(--glass-bg);
+      border:1px solid var(--glass-stroke);
+      box-shadow: 0 12px 28px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+      -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(125%);
+      backdrop-filter: blur(var(--blur-lg)) saturate(125%);
+    }
+    .metric{padding: var(--space-3)}
+    .card{padding: var(--space-4)}
+    .btn{
+      padding: 10px 18px; border-radius: 6px; color: var(--text); text-decoration:none; display:inline-block;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover{
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    }
+    .btn:active{
+      transform: translateY(0);
+    }
+
+    .cards{margin-top: var(--space-6);display:grid; grid-template-columns: repeat(3, 1fr);gap: var(--space-4)}
+
+    footer{max-width:var(--max-w);margin: var(--space-7) auto var(--space-7);padding: 0 var(--space-4);color:var(--muted)}
+
+    @media (max-width: 960px){.cards{grid-template-columns: repeat(2, 1fr)}}
+    @media (max-width: 640px){nav{display:none}.cards{grid-template-columns: 1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar glass">
+      <div class="brand">Demo — Servicios de Pago</div>
+      <nav>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#soporte">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="soluciones">
+      <div class="glass panel">
+        <h1 class="title">Cobrá y gestioná tus ventas con una plataforma simple y segura</h1>
+        <p class="subtitle">Brindá múltiples medios de pago, administrá tus cobros desde un panel de gestión y tomá decisiones con información clara.</p>
+        <div class="metrics" style="margin-top: var(--space-5); display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3)">
+          <div class="metric"><h3>Pagos online</h3><p>Aceptá pagos de forma rápida con integración sencilla.</p></div>
+          <div class="metric"><h3>Panel de control</h3><p>Seguimiento de operaciones y conciliación en un solo lugar.</p></div>
+          <div class="metric"><h3>Atención cercana</h3><p>Acompañamiento comercial y técnico para tu negocio.</p></div>
+        </div>
+        <div style="margin-top: var(--space-5); display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn" href="/login">Ingresar</a>
+          <a class="btn" href="#soporte">Contactar</a>
+        </div>
+      </div>
+      <div class="glass panel">
+        <h3 style="margin:0 0 var(--space-2)">¿Qué incluye?</h3>
+        <p class="subtitle">Procesamiento de pagos, panel web para comercios y soporte personalizado para la implementación.</p>
+      </div>
+    </section>
+
+    <section id="seguridad" class="cards">
+      <article class="card">
+        <h3>Seguridad</h3>
+        <p>Buenas prácticas de resguardo de datos y controles de acceso para operar con tranquilidad.</p>
+      </article>
+      <article class="card">
+        <h3>Gestión</h3>
+        <p>Transferencias de saldos y administración de usuarios desde el portal del comercio.</p>
+      </article>
+      <article class="card">
+        <h3>Soporte</h3>
+        <p>Asistencia personalizada y comunicación directa para resolver tus necesidades.</p>
+      </article>
+    </section>
+
+    <section id="soporte" class="cards">
+      <article class="card" style="grid-column: 1 / -1">
+        <h3>¿Necesitás ayuda?</h3>
+        <p>Escribinos para asesorarte sobre medios de pago, integración o gestión cotidiana.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 — Ejemplo de interfaz con glassmorphism.
+  </footer>
+</body>
+</html>
